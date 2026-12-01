@@ -39,6 +39,10 @@ public class AbpAspNetCoreConfiguration : IAbpAspNetCoreConfiguration
 
     public WrapResultFilterCollection WrapResultFilters { get; }
 
+    public bool IsAppViewLoadingEnabled { get; set; }
+
+    public List<string> AppViewAllowedPathPrefixes { get; }
+
     public AbpAspNetCoreConfiguration()
     {
         DefaultWrapResultAttribute = new WrapResultAttribute();
@@ -55,6 +59,8 @@ public class AbpAspNetCoreConfiguration : IAbpAspNetCoreConfiguration
         UseMvcDateTimeFormatForAppServices = false;
         InputDateTimeFormats = null;
         OutputDateTimeFormat = null;
+        IsAppViewLoadingEnabled = false;
+        AppViewAllowedPathPrefixes = new List<string>();
     }
 
     public AbpControllerAssemblySettingBuilder CreateControllersForAppServices(
