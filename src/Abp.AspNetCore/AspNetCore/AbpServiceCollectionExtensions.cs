@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Text.Json;
 using Abp.AspNetCore.Configuration;
 using Abp.AspNetCore.EmbeddedResources;
@@ -11,6 +12,7 @@ using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Http;
 using Abp.AspNetCore.Mvc.Providers;
 using Abp.AspNetCore.Webhook;
 using Abp.Webhooks;
@@ -134,9 +136,37 @@ public static class AbpServiceCollectionExtensions
             )
         );
 
-        services.AddHttpClient(AspNetCoreWebhookSender.WebhookSenderHttpClientName)
-            .ConfigurePrimaryHttpMessageHandler(serviceProvider =>
-                WebhookHttpMessageHandlerFactory.Create(serviceProvider.GetRequiredService<IWebhooksConfiguration>()));
+        AddWebhookSenderHttpClient(services);
+    }
+
+    internal static void AddWebhookSenderHttpClient(IServiceCollection services)
+    {
+        services.AddHttpClient(AspNetCoreWebhookSender.WebhookSenderHttpClientName);
+
+        // PostConfigure runs after all Configure actions, so this action runs after any primary handler the application
+        // configured for this client, regardless of whether that was registered before or after AddAbp.
+        services.PostConfigure<HttpClientFactoryOptions>(AspNetCoreWebhookSender.WebhookSenderHttpClientName, options =>
+        {
+            options.HttpMessageHandlerBuilderActions.Add(builder =>
+            {
+                var webhooksConfiguration = builder.Services.GetRequiredService<IWebhooksConfiguration>();
+                if (!webhooksConfiguration.IsPrivateNetworkProtectionEnabled)
+                {
+                    return;
+                }
+
+                if (builder.PrimaryHandler is SocketsHttpHandler socketsHttpHandler)
+                {
+                    // Keep the application's handler and its settings, only add the protection
+                    WebhookHttpMessageHandlerFactory.EnablePrivateNetworkProtection(socketsHttpHandler);
+                }
+                else
+                {
+                    // Other handlers (such as HttpClientHandler) have no connect callback, so they are replaced to enforce the protection
+                    builder.PrimaryHandler = WebhookHttpMessageHandlerFactory.Create(webhooksConfiguration);
+                }
+            });
+        });
     }
 
     private static AbpBootstrapper AddAbpBootstrapper<TStartupModule>(IServiceCollection services,

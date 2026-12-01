@@ -26,12 +26,21 @@ namespace Abp.Webhooks
                 return new HttpClientHandler();
             }
 
-            return new SocketsHttpHandler
-            {
-                // A proxy would make the connect callback validate the proxy address instead of the webhook host
-                UseProxy = false,
-                ConnectCallback = ConnectToPublicAddressAsync
-            };
+            var handler = new SocketsHttpHandler();
+            EnablePrivateNetworkProtection(handler);
+            return handler;
+        }
+
+        /// <summary>
+        /// Makes the given handler refuse to connect to loopback, private, link-local and other non-public addresses.
+        /// Overwrites <see cref="SocketsHttpHandler.ConnectCallback"/> and disables <see cref="SocketsHttpHandler.UseProxy"/>.
+        /// Other settings of the handler are kept.
+        /// </summary>
+        internal static void EnablePrivateNetworkProtection(SocketsHttpHandler handler)
+        {
+            // A proxy would make the connect callback validate the proxy address instead of the webhook host
+            handler.UseProxy = false;
+            handler.ConnectCallback = ConnectToPublicAddressAsync;
         }
 
         /// <summary>
@@ -97,6 +106,19 @@ namespace Abp.Webhooks
             }
 
             var bytes = address.GetAddressBytes();
+
+            // IPv4-compatible addresses (::/96) are deprecated and embed an IPv4 address in the last 4 bytes
+            if (bytes.Take(12).All(b => b == 0))
+            {
+                return false;
+            }
+
+            // NAT64 local-use prefix (64:ff9b:1::/48, RFC 8215) is not globally routable
+            if (bytes[0] == 0x00 && bytes[1] == 0x64 && bytes[2] == 0xff && bytes[3] == 0x9b &&
+                bytes[4] == 0x00 && bytes[5] == 0x01)
+            {
+                return false;
+            }
 
             // NAT64 (64:ff9b::/96) embeds an IPv4 address in the last 4 bytes
             if (bytes[0] == 0x00 && bytes[1] == 0x64 && bytes[2] == 0xff && bytes[3] == 0x9b &&

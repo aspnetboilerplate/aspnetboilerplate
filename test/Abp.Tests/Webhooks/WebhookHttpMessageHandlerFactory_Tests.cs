@@ -34,6 +34,9 @@ namespace Abp.Tests.Webhooks
         [InlineData("ff02::1")]
         [InlineData("64:ff9b::a9fe:a9fe")]
         [InlineData("2002:0a00:0001::1")]
+        [InlineData("::10.0.0.1")]
+        [InlineData("::8.8.8.8")]
+        [InlineData("64:ff9b:1::a00:1")]
         public void Should_Not_Treat_Non_Public_Addresses_As_Public(string address)
         {
             WebhookHttpMessageHandlerFactory.IsPublicAddress(IPAddress.Parse(address)).ShouldBeFalse();
