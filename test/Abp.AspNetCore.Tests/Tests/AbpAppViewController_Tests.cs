@@ -40,7 +40,9 @@ public class AbpAppViewController_Tests : AppTestBase
 
     [Theory]
     [InlineData("/App/Main/home.cshtml", true)]
-    [InlineData("~/app/main/home.cshtml", true)]
+    [InlineData("~/App/Main/home.cshtml", true)]
+    [InlineData("/app/main/home.cshtml", false)]
+    [InlineData("/views/Shared/Error.cshtml", false)]
     [InlineData("/Views/Shared/Error.cshtml", true)]
     [InlineData("/Application/home.cshtml", false)]
     [InlineData("/Uploads/evil.cshtml", false)]
@@ -50,6 +52,14 @@ public class AbpAppViewController_Tests : AppTestBase
         AbpAppViewPathHelper
             .TryNormalize(viewUrl, new[] { "/App", "~/Views/" }, out _)
             .ShouldBe(expected);
+    }
+
+    [Fact]
+    public void Should_Reject_All_Paths_If_Allowed_Path_Prefixes_Has_No_Usable_Entry()
+    {
+        AbpAppViewPathHelper.TryNormalize("/Views/Home/Index.cshtml", new[] { " " }, out _).ShouldBeFalse();
+        AbpAppViewPathHelper.TryNormalize("/Views/Home/Index.cshtml", new string[] { null, "" }, out _).ShouldBeFalse();
+        AbpAppViewPathHelper.TryNormalize("/Views/Home/Index.cshtml", new string[0], out _).ShouldBeTrue();
     }
 
     [Theory]

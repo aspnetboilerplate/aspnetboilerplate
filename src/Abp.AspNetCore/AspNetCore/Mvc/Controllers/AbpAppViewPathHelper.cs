@@ -53,15 +53,20 @@ public static class AbpAppViewPathHelper
             return false;
         }
 
-        var prefixes = allowedPathPrefixes?
-            .Where(prefix => !string.IsNullOrWhiteSpace(prefix))
-            .Select(NormalizePrefix)
-            .ToList();
-
-        if (prefixes != null && prefixes.Count > 0 &&
-            !prefixes.Any(prefix => path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+        var prefixes = allowedPathPrefixes?.ToList();
+        if (prefixes != null && prefixes.Count > 0)
         {
-            return false;
+            // Blank entries are ignored. If no usable prefix remains, nothing is allowed (instead of everything).
+            // Comparison is case-sensitive since "/App/" and "/app/" can be different directories on case-sensitive file systems.
+            var isAllowed = prefixes
+                .Where(prefix => !string.IsNullOrWhiteSpace(prefix))
+                .Select(NormalizePrefix)
+                .Any(prefix => path.StartsWith(prefix, StringComparison.Ordinal));
+
+            if (!isAllowed)
+            {
+                return false;
+            }
         }
 
         viewPath = "~" + path;

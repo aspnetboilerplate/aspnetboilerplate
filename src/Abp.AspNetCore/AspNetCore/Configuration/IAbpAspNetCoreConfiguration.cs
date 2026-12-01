@@ -62,6 +62,7 @@ public interface IAbpAspNetCoreConfiguration
     /// <summary>
     /// Path prefixes (like "/App/" or "~/Views/") that are allowed to be loaded
     /// by <see cref="Abp.AspNetCore.Mvc.Controllers.AbpAppViewController"/>.
+    /// Prefixes are compared case-sensitively.
     /// If this list is empty, all Razor views (.cshtml) of the application can be loaded.
     /// Default: empty.
     /// </summary>
