@@ -52,6 +52,23 @@ public interface IAbpAspNetCoreConfiguration
     string OutputDateTimeFormat { get; set; }
 
     /// <summary>
+    /// Used to enable/disable <see cref="Abp.AspNetCore.Mvc.Controllers.AbpAppViewController"/> (/AbpAppView/Load),
+    /// which renders Razor views (.cshtml) requested by the client side (used by the AngularJS integration).
+    /// This endpoint does not require authentication, so enable it only if your application loads views from the client side.
+    /// Default: false.
+    /// </summary>
+    bool IsAppViewLoadingEnabled { get; set; }
+
+    /// <summary>
+    /// Path prefixes (like "/App/" or "~/Views/") that are allowed to be loaded
+    /// by <see cref="Abp.AspNetCore.Mvc.Controllers.AbpAppViewController"/>.
+    /// Prefixes are compared case-sensitively.
+    /// If this list is empty, all Razor views (.cshtml) of the application can be loaded.
+    /// Default: empty.
+    /// </summary>
+    List<string> AppViewAllowedPathPrefixes { get; }
+
+    /// <summary>
     /// Used to add route config for modules.
     /// </summary>
     List<Action<IEndpointRouteBuilder>> EndpointConfiguration { get; }
