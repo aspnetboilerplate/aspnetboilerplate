@@ -1,3 +1,5 @@
+> **Project status:** The open-source ASP.NET Boilerplate project left active development on May 12, 2026 ([announcement](https://aspnetboilerplate.com/EndOfSupport)). [ASP.NET Zero](https://aspnetzero.com/future), the commercial solution built on it, is actively developed and supported, and its team continues to maintain and release the ASP.NET Boilerplate packages. For a new open-source project, see [ABP Framework](https://abp.io).
+
 ### What is the ASP.NET Boilerplate?
 
 ASP.NET Boilerplate (**ABP**) is an **[open source](https://github.com/aspnetboilerplate/aspnetboilerplate)** and well-documented **application framework**.
