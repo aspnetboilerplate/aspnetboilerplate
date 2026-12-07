@@ -6,9 +6,9 @@
 [![NuGet Download](https://img.shields.io/nuget/dt/Abp.svg?style=flat-square)](https://www.nuget.org/packages/Abp)
 
 > ### Project Status
-> The open-source ASP.NET Boilerplate project left active development on **May 12, 2026**. It no longer receives new features or community support, and existing applications keep working. For a new open-source project, we recommend [ABP Framework](https://abp.io/?utm_source=referral&utm_medium=github&utm_campaign=github_abpwebsite_redirection). For the full story, [read the announcement](https://aspnetboilerplate.com/endofsupport?utm_source=referral&utm_medium=github&utm_campaign=github_zboilerplate_announcement_redirection).
+> The open-source ASP.NET Boilerplate project left active development on **May 12, 2026**, and existing applications keep working. For a new open-source project, we recommend [ABP Framework](https://abp.io/?utm_source=referral&utm_medium=github&utm_campaign=github_abpwebsite_redirection). For the full story, [read the announcement](https://aspnetboilerplate.com/endofsupport?utm_source=referral&utm_medium=github&utm_campaign=github_zboilerplate_announcement_redirection).
 >
-> **[ASP.NET Zero](https://aspnetzero.com/?utm_source=referral&utm_medium=github&utm_campaign=github_zerowebsite_redirection) is not affected.** It is built on ASP.NET Boilerplate, actively developed and supported, with no planned end date. That is why the packages in this repository are still maintained and released (bug and security fixes, .NET updates). See [The Future of ASP.NET Zero](https://aspnetzero.com/future?utm_source=referral&utm_medium=github&utm_campaign=github_zerofuture_redirection) for recent releases and .NET version support.
+> **[ASP.NET Zero](https://aspnetzero.com/?utm_source=referral&utm_medium=github&utm_campaign=github_zerowebsite_redirection) is not affected.** It is built on ASP.NET Boilerplate, actively developed and supported, with no planned end date. That is why the packages in this repository are still maintained and released: each release brings the fixes and improvements ASP.NET Zero needs, such as security fixes and .NET updates. See [The Future of ASP.NET Zero](https://aspnetzero.com/future?utm_source=referral&utm_medium=github&utm_campaign=github_zerofuture_redirection) for recent releases and .NET version support.
 
 ## What is ABP?
 
