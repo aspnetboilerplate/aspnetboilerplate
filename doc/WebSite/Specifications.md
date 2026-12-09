@@ -197,7 +197,7 @@ to a domain service as shown below:
 
     var count = _customerRepository.Count(c => c.Balance > 100000 && c.CreationYear == 2017);
 
-Since ABP's [Repository](Repositories.md) supports expessions, this is a
+Since ABP's [Repository](Repositories.md) supports expressions, this is a
 completely valid use. You don't have to define or use any
 specification in your application and you can go with expressions. 
 

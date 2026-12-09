@@ -135,12 +135,12 @@ since they test your code with all the ASP.NET Boilerplate infrastructure
 
 ### Running on Docker
 
-The startup template includes necesary files for building docker images and running those images in docker.
+The startup template includes necessary files for building docker images and running those images in docker.
 
 #### Building Docker images
 
 In order to build docker image, open the command prompt, go to `aspnet-core/build` folder and run `build-mvc.ps1` script. This script will build `abp/mvc` docker image.
-The default image is designed to use your local SQL Server, so don't foget to set `ConnectionStrings__Default` in `aspnet-core/docker/mvc/docker-compose.yml` before building the docker image. In order to connect your local SQL Server, you need to use your local IP address in the connection string. 
+The default image is designed to use your local SQL Server, so don't forget to set `ConnectionStrings__Default` in `aspnet-core/docker/mvc/docker-compose.yml` before building the docker image. In order to connect your local SQL Server, you need to use your local IP address in the connection string. 
 A sample connection string is `ConnectionStrings__Default: "Server=192.168.1.42; Database=AbpProjectNameDb; User=sa; Password=123qwe;TrustServerCertificate=True;"`
 
 #### Running the project

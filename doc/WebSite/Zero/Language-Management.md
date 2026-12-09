@@ -158,7 +158,7 @@ Let's see what happens when you want to localize a text;
         file in the **current culture**. It returns the value if it is defined.
 -   Second, it will try to find the **fallback culture**. It's calculated like this:
     If the current culture is "en-GB", then the fallback culture is "en".
-    -   It checks if a given text is defined (overrided) for the **current
+    -   It checks if a given text is defined (overridden) for the **current
         tenant** in the **fallback culture** in the database. It returns the
         value if it is defined.
     -   It then checks if the given text is defined (overridden) for the
