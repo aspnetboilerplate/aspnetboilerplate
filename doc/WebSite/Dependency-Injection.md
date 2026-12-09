@@ -493,7 +493,7 @@ Then, you can resolve any service using ```Lazy<ISomeService>``` in your app. Th
 
 We must call the dependency injection system to resolve the root object in
 the dependency graph. In an **ASP.NET MVC** application, it's generally a
-**Controller** class. We can also use the contructor and property
+**Controller** class. We can also use the constructor and property
 injection patterns in controllers. When a request gets to our
 application, the controller is created using an IOC container and all
 dependencies are resolved recursively. What makes this happen? It's all done

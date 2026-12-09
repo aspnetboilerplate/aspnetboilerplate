@@ -1,7 +1,7 @@
 ASP.NET Boilerplate can work with any O/RM framework. It has built-in
 integration with **EntityFramework**. This document will explain how to
 use EntityFramework with ASP.NET Boilerplate. It's assumed that you're
-already familar with EntityFramework at a basic level.
+already familiar with EntityFramework at a basic level.
 
 ### NuGet Package
 

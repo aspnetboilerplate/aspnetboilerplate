@@ -173,7 +173,7 @@ We can define more than one external authentication source in an
 application. The AbpUser entity has an AuthenticationSource property that
 shows which source authenticated this user.
 
-To register our authenciation source, we can use some code like this in the
+To register our authentication source, we can use some code like this in the
 [PreInitialize](/Pages/Documents/Module-System) method of our module:
 
     Configuration.Modules.Zero().UserManagement.ExternalAuthenticationSources.Add<MyExternalAuthSource>();

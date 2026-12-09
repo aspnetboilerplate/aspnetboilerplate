@@ -13,7 +13,7 @@ example registration:
         console.log(item.name + ' was added to basket!');
     });
 
-The firt argument is the **unique name of the event**. The second one is a
+The first argument is the **unique name of the event**. The second one is a
 **callback function** that is called when the specified event is
 triggered.
 
