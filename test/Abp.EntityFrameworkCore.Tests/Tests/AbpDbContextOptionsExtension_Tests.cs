@@ -16,6 +16,14 @@ namespace Abp.EntityFrameworkCore.Tests.Tests;
 public class AbpDbContextOptionsExtension_Tests
 {
     [Fact]
+    public void Should_Load_Exported_Entity_Framework_Core_Types()
+    {
+        var exportedTypes = typeof(AbpEntityFrameworkCoreModule).Assembly.GetExportedTypes();
+
+        exportedTypes.Select(type => type.Name).ShouldContain(nameof(AbpEfCoreDatabase));
+    }
+
+    [Fact]
     public void Should_Create_And_Delete_InMemory_Database()
     {
         var options = new DbContextOptionsBuilder()
