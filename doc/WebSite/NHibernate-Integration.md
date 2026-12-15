@@ -1,7 +1,7 @@
 ASP.NET Boilerplate can work with any O/RM framework. It has built-in
 integration with **NHibernate**. This document will explain how to use
 NHibernate with ASP.NET Boilerplate. It's assumed that you're already
-familar with NHibernate at some basic level.
+familiar with NHibernate at some basic level.
 
 ### NuGet package
 

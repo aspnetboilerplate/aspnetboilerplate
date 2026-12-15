@@ -75,7 +75,7 @@ connecting:
     abp.signalr = abp.signalr || {};
     abp.signalr.autoConnect = false; //connects server automatically after page load (default true)
     abp.signalr.autoReconnect = true; //tries to reconnect when the client disconnects (default true)
-    abp.signalr.reconnectTime = 5000; //time to wait before reconnect to the server (default is 5000 milisecond)
+    abp.signalr.reconnectTime = 5000; //time to wait before reconnect to the server (default is 5000 millisecond)
     abp.signalr.maxTries = 8; //max reconnect try count (default is 8)
     abp.signalr.increaseReconnectTime = function (time) { //anytime reconnection request gets fail abp will increase the time to wait before next request with using that function. 
         return time * 2; //(default is twice of previous time)

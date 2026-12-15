@@ -146,9 +146,9 @@ The setting scope is **hierarchic** by default (unless you set
 as "Application | Tenant | User" and try to get **current value** of the
 the setting;
 
--   We get the user-specific value if it's defined (overrided) for the
+-   We get the user-specific value if it's defined (overridden) for the
     user.
--   If not, we get the tenant-specific value if it's defined (overrided)
+-   If not, we get the tenant-specific value if it's defined (overridden)
     for the tenant.
 -   If not, we get the application value if it's defined.
 -   If not, we get the **default value**.

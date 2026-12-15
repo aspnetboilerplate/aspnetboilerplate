@@ -20,7 +20,7 @@ Controller for this application service with a single configuration line:
 
     Configuration.Modules.AbpWebApi().DynamicApiControllerBuilder.For<ITaskAppService>("tasksystem/task").Build();
 
-Thats it! An api controller is created with the address
+That's it! An api controller is created with the address
 '**/api/services/tasksystem/task**' and all methods are now usable by
 clients. This configuration should be made in the **Initialize** method
 of your [module](Module-System.md).
@@ -73,7 +73,7 @@ We can override the configuration after the ForAll method. Example:
         .ForMethod("CreateTask").DontCreateAction().Build();
 
 In this code, we create dynamic web api controllers for all the application
-services in a given assembly. We then overide the configuration for a single
+services in a given assembly. We then override the configuration for a single
 application service, ITaskAppService, to ignore the CreateTask method.
 
 ##### ForMethods

@@ -262,7 +262,7 @@ Even if you created a TaskRepository as shown above, any class can
 still [inject](Dependency-Injection.md) IRepository&lt;Task, long&gt;
 and use it. That's not a problem in most cases. But what if you did an
 **override** on a base method in your custom repository? Say that you have
-overidden Delete method in your custom repository to add a custom
+overridden Delete method in your custom repository to add a custom
 behaviour on delete. If a class injects IRepository&lt;Task, long&gt;
 and usea the default repository to Delete a task, your custom behaviour
 will not work. To overcome this issue, you can replace your custom

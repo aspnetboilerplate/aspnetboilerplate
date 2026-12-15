@@ -142,7 +142,7 @@ _dynamicPropertyValueManager.Add(london);
     <tbody>
     	<tr>
             <td>DynamicPropertyId*  <span style="font-style: italic;">(int)</span></td>
-            <td>Unique indentifier of DynamicProperty</td>
+            <td>Unique identifier of DynamicProperty</td>
         </tr>
          <tr>
             <td>Value*  <span style="font-style: italic;">(string)</span></td>
@@ -213,7 +213,7 @@ var cityDynamicPropertyOfCountry = _dynamicEntityPropertyManager.Add<Country>(ci
     <tbody>
     	<tr>
             <td>DynamicPropertyId*  <span style="font-style: italic;">(int)</span></td>
-            <td>Unique indentifier of DynamicProperty</td>
+            <td>Unique identifier of DynamicProperty</td>
         </tr>
          <tr>
             <td>EntityFullName*  <span style="font-style: italic;">(string)</span></td>
@@ -300,11 +300,11 @@ var cityValues = _dynamicEntityPropertyValueManager.GetValues<Country>(EntityId:
     <tbody>
     	<tr>
             <td>DynamicEntityPropertyId*  <span style="font-style: italic;">(int)</span></td>
-            <td>Unique indentifier of DynamicEntityPropertyId</td>
+            <td>Unique identifier of DynamicEntityPropertyId</td>
         </tr>
          <tr>
             <td>EntityId*  <span style="font-style: italic;">(string)</span></td>
-            <td>Unique idenfier of entity row</td>
+            <td>Unique identifier of entity row</td>
         </tr>  
          <tr>
             <td>Value*  <span style="font-style: italic;">(string)</span></td>

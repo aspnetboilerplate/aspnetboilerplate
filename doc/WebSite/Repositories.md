@@ -179,7 +179,7 @@ IQueryable&lt;T&gt; and returns any type of object. Example:
 
     var people = _personRepository.Query(q => q.Where(p => p.Name.Contains("H")).OrderBy(p => p.Name).ToList());
 
-Since the given lamda (or method) is executed inside the repository method,
+Since the given lambda (or method) is executed inside the repository method,
 it's executed when the database connection is available. You can return a
 list of entities, a single entity, or a projection or something else that
 executes the query.

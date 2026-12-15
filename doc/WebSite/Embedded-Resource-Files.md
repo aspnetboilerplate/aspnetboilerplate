@@ -34,7 +34,7 @@ Assume that we have a project named EmbeddedPlugIn, as shown below:
 
 <img src="images/embedded-resource-project-csproj.png" alt="Embedded resource project structure" class="img-thumbnail" />
 
-Select the **Index.cshtml** file, go to the properties window (shorcut is F4)
+Select the **Index.cshtml** file, go to the properties window (shortcut is F4)
 and change it's **Build Action** to **Embedded Resource**.
 
 <img src="images/embedded-resource-sample-file-csproj.png" alt="Embedding a file into a c# project" class="img-thumbnail" />

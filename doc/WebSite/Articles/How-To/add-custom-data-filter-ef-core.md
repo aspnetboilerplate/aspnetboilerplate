@@ -118,7 +118,7 @@ In order to do that, first add a field like below to your DbContext:
 protected virtual int? CurrentOUId => GetCurrentUsersOuIdOrNull();
 ````
 
-And define `GetCurrentUsersOuIdOrNull` method like below in your DbContext and also inject `IPrincipalAccessor` into your DbContext using propert injection;
+And define `GetCurrentUsersOuIdOrNull` method like below in your DbContext and also inject `IPrincipalAccessor` into your DbContext using property injection;
 
 ````csharp
 public class CustomFilterSampleDbContext : AbpZeroDbContext<Tenant, Role, User, CustomFilterSampleDbContext>
@@ -458,7 +458,7 @@ public class HomeController : CustomFilterSampleControllerBase
 }
 ````
 
-When you log in as host user you should see an emtpy page. But if you log in as admin user of Default Tenant, you will see the document titles as below:
+When you log in as host user you should see an empty page. But if you log in as admin user of Default Tenant, you will see the document titles as below:
 
 <img src="images/document-titles-output.png" alt="Document Titles" class="img-thumbnail" />
 

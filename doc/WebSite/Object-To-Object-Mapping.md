@@ -137,7 +137,7 @@ AutoMapTo.
 
 Simple mapping may not be suitable in some cases. For instance, property
 names of two classes may be a little different or you may want to ignore
-some properties during the mappping. In such cases you should directly
+some properties during the mapping. In such cases you should directly
 use AutoMapper's API to define the mapping. The Abp.AutoMapper package
 defines an API to make custom mapping more modular.
 

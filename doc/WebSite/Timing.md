@@ -68,7 +68,7 @@ ABP creates a JavaScript object named **abp.timing.timeZoneInfo** which
 contains timezone information for the current user. This information
 contains Windows and IANA timezone ids and some extra information for
 windows timezone info. This information can be used to make client-side
-datetime convertions by showing a datetime to the user in his/her timezone.
+datetime conversions by showing a datetime to the user in his/her timezone.
 
 ### Binders and Converters
 

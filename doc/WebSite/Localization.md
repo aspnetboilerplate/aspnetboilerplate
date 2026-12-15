@@ -210,7 +210,7 @@ resource:
             MyTexts.ResourceManager
             ));
 
-The **uniqe name** of the source is **MySource** here. And
+The **unique name** of the source is **MySource** here. And
 **MyTexts.ResourceManager** is a reference to the resource manager that is
 used to get localized texts. This is done in the **PreInitialize** event of
 the module (See the [module system](/Pages/Documents/Module-System) for more

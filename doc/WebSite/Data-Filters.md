@@ -129,7 +129,7 @@ A **null** value means this is a **host** entity, a **non-null** value
 means this entity is owned by a **tenant** in which the Id is the TenantId.
 ASP.NET Boilerplate uses the [IAbpSession](/Pages/Documents/Abp-Session) to
 get the current TenantId by default. The IMayHaveTenant filter is not as common as
-IMustHaveTenant, but you may need it for **common entitiy
+IMustHaveTenant, but you may need it for **common entity
 types** used by both the host and tenants.
 
 #### When is IMayHaveTenant enabled?

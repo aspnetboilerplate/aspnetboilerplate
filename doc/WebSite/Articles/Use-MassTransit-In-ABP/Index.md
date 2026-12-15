@@ -89,7 +89,7 @@ Finally, add a reference to `MassTransitSample.Application` in `MassTransitSampl
 
 ### Configure MVC project
 
-We managed to publish messages from our Publisher project. So, now we need to configure our consumer project to receive and handle messsages. In this sample, we will configure `MassTransitSample.Web.Mvc` project but, you can apply same configuration to `MassTransitSample.Web.Host` or any other web project you will add to your solution.
+We managed to publish messages from our Publisher project. So, now we need to configure our consumer project to receive and handle messages. In this sample, we will configure `MassTransitSample.Web.Mvc` project but, you can apply same configuration to `MassTransitSample.Web.Host` or any other web project you will add to your solution.
 
 Add MassTransit NuGet package to your MVC project;
 

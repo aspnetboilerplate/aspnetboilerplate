@@ -6,7 +6,7 @@ of communicating with the server. An AJAX call consists of some
 repeating steps:
 
 On the client-side, the JavaScript code should supply an URL,
-optionally some data, and it should select a method (POST, GET...) to perfom an AJAX
+optionally some data, and it should select a method (POST, GET...) to perform an AJAX
 call. It must wait and handle the return value. There may be an error
 (network error generally) while performing a call to the server. Or there
 may be some error on the server-side and server may send a failed response

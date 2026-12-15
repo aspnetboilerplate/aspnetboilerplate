@@ -258,7 +258,7 @@ in this case. An example entity that implements IMayHaveTenant:
 
 We may use the same Role class to store Host roles and Tenant roles. In this
 case, the TenantId property says if this is  host entity or tenant
-entitiy. A **null** value means this is a **host** entity, a
+entity. A **null** value means this is a **host** entity, a
 **non-null** value means this entity is owned by a **tenant** where the Id is
 the **TenantId**.
 
