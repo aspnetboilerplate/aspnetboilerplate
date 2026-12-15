@@ -164,7 +164,7 @@ the filter will be disabled until the end of the current unit of work, or until
 enable it again explicitly.
 
 You can inject **IUnitOfWorkManager** and use it as in the example. Also,
-you can use the the **CurrentUnitOfWork** property as a shortcut if your class
+you can use the **CurrentUnitOfWork** property as a shortcut if your class
 inherits some special base classes (like ApplicationService,
 AbpController, AbpApiController...).
 

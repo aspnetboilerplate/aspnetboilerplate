@@ -162,7 +162,7 @@ public class ProductManager : IDomainService
 }
 ```
 
-First, we got the **code** of the the given OU. Then we created a LINQ expression with a
+First, we got the **code** of the given OU. Then we created a LINQ expression with a
 **join** and a **StartsWith(code)** condition (StartsWith creates a
 **LIKE** query in SQL). This way we can hierarchically get the products of an
 OU.

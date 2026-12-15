@@ -144,7 +144,7 @@ with **more than one scope**.
 The setting scope is **hierarchic** by default (unless you set
 **isInherited** to false). For example, if we define a setting's scope
 as "Application | Tenant | User" and try to get **current value** of the
-the setting;
+setting;
 
 -   We get the user-specific value if it's defined (overridden) for the
     user.
