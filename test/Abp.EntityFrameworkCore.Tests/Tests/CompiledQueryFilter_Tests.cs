@@ -215,6 +215,22 @@ public class CompiledQueryFilter_WithAbpQueryCompiler_Tests
     }
 
     [Fact]
+    public void Should_Precompile_Query_Without_Data_Filters()
+    {
+        Run(1, db =>
+        {
+#pragma warning disable EF1001, EF9100
+            var queryCompiler = db.GetService<IQueryCompiler>();
+            var query = db.TenantMemos.IgnoreQueryFilters().Select(m => m.Text).Expression;
+
+            queryCompiler.PrecompileQuery<IEnumerable<string>>(query, false).ShouldNotBeNull();
+            queryCompiler.PrecompileQuery<IAsyncEnumerable<string>>(query, true).ShouldNotBeNull();
+#pragma warning restore EF1001, EF9100
+            return Array.Empty<string>();
+        });
+    }
+
+    [Fact]
     public void Should_Provide_Current_DbContext_While_Cache_Key_Is_Generated()
     {
         var hooks = Resolve<CompiledQueryTestHooks>();
