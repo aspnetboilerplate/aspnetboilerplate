@@ -495,7 +495,7 @@ defaultSourceName is global and works for only one source at a time.
 ### Extending Localization Sources
 
 Assume that we use a module which defines its own localization source.
-We may need to change it's localized texts, add new text or translate
+We may need to change its localized texts, add new text or translate
 to other languages. ASP.NET Boilerplate allows for extending a localization
 source. It currently works for XML and JSON files (Actually any
 localization source that implements the IDictionaryBasedLocalizationSource

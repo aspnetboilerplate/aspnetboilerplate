@@ -17,7 +17,7 @@ explain how it's integrated into the ASP.NET platforms and how it works.
 
 #### Http Verbs
 
-You don't normally need to protect the the **GET**, **HEAD**,
+You don't normally need to protect the **GET**, **HEAD**,
 **OPTIONS** and **TRACE** action HTTP verbs since they normally are side-effect
 free (they don't change the database). While ABP assumes this and
 implements Anti Forgery protection for only the **POST**, **PUT, PATCH** and

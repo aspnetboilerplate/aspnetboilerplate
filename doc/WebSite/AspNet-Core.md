@@ -136,7 +136,7 @@ system](Feature-Management.md).
 
 -   Use the **AbpMvcAuthorize** attribute on actions or
     controllers to check the desired permissions before the action execution.
--   Use the the **RequiresFeature** attribute on actions or
+-   Use the **RequiresFeature** attribute on actions or
     controllers to check for the desired features before the action execution.
 -   Use the **AllowAnonymous** (or AbpAllowAnonymous in
     application layer) attribute on actions or controllers to suppress
